@@ -1,305 +1,147 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>深夜末班車的風暴｜網路輿論與社會思辨互動測驗</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --option-bg: #334155;
-            --option-hover: #475569;
-            --border-color: #334155;
-        }
-        * { box-sizing: border-box; }
-        body {
-            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px 16px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-        .container {
-            background-color: var(--card-bg);
-            max-width: 540px;
-            width: 100%;
-            border-radius: 16px;
-            padding: 28px 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--border-color);
-        }
-        .badge {
-            display: inline-block;
-            background-color: rgba(225, 29, 72, 0.15);
-            color: #fb7185;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-        }
-        h1 {
-            font-size: 24px;
-            margin: 0 0 16px 0;
-            letter-spacing: 0.5px;
-        }
-        h2 {
-            font-size: 19px;
-            margin: 0 0 16px 0;
-            line-height: 1.5;
-        }
-        p {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin: 0 0 16px 0;
-        }
-        .notice-box {
-            background-color: rgba(15, 23, 42, 0.6);
-            border-left: 3px solid #38bdf8;
-            padding: 12px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            color: #cbd5e1;
-            margin-bottom: 24px;
-        }
-        .btn-primary {
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .btn-primary:hover { background-color: var(--accent-hover); }
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            width: 100%;
-            padding: 12px;
-            font-size: 15px;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        .btn-secondary:hover { background-color: var(--option-bg); color: white; }
-        
-        /* 進度條 */
-        .progress-wrap {
-            margin-bottom: 20px;
-        }
-        .progress-text {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-        .progress-bar {
-            width: 100%;
-            height: 6px;
-            background-color: #0f172a;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            background-color: var(--accent);
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        /* 情境框與選項 */
-        .story-context {
-            background-color: #0f172a;
-            padding: 14px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            color: #e2e8f0;
-            margin-bottom: 18px;
-            border: 1px solid #1e293b;
-        }
-        .option-btn {
-            display: block;
-            width: 100%;
-            text-align: left;
-            background-color: var(--option-bg);
-            color: var(--text-main);
-            border: 1px solid transparent;
-            padding: 14px 16px;
-            margin-bottom: 12px;
-            border-radius: 10px;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-            line-height: 1.5;
-        }
-        .option-btn:hover {
-            background-color: var(--option-hover);
-            border-color: #64748b;
-            transform: translateY(-1px);
-        }
-
-        /* 結果頁面 */
-        .result-card {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 1px solid #475569;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .role-tag {
-            color: #38bdf8;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
-        .role-title {
-            font-size: 24px;
-            font-weight: bold;
-            color: #ffffff;
-            margin: 0 0 12px 0;
-        }
-        .role-desc {
-            color: #e2e8f0;
-            font-size: 15px;
-            margin-bottom: 16px;
-        }
-        .trait-box {
-            background-color: rgba(255, 255, 255, 0.05);
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: #cbd5e1;
-        }
-        .discussion-box {
-            background-color: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 16px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        .discussion-box h3 {
-            font-size: 15px;
-            color: #38bdf8;
-            margin: 0 0 8px 0;
-        }
-        .discussion-box ul {
-            margin: 0;
-            padding-left: 20px;
-            font-size: 14px;
-            color: #e2e8f0;
-        }
-        .discussion-box li { margin-bottom: 6px; }
-        .hidden { display: none; }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <!-- 1. 歡迎與背景說明頁 -->
-    <div id="intro-screen">
-        <span class="badge">社會參與課程｜議題思辨互動企劃</span>
-        <h1>深夜末班車的風暴</h1>
-        <p>在虛構的「海港市」，一名資深捷運站務員在處理深夜逃票糾紛時，為保護車廂乘客不幸遭持刀乘客刺傷殉職。</p>
-        <p>一年後，法院因嫌犯患有嚴重思覺失調症、案發時喪失辨識能力，一審判處「無罪，並施以強制就醫監護」，瞬間引爆全台網路輿論海嘯……</p>
-        <div class="notice-box">
-            <strong>📌 企劃說明：</strong>本測驗為虛構情境改編，旨在探討重大社會事件發生時，媒體報導、司法判決與網路輿論之間的互動與拉扯。答案沒有對錯，請依照你的第一直覺選擇。
-        </div>
-        <button class="btn-primary" onclick="startQuiz()">進入輿論現場（共 6 題）</button>
-    </div>
-
-    <!-- 2. 測驗進行頁 -->
-    <div id="quiz-screen" class="hidden">
-        <div class="progress-wrap">
-            <div class="progress-text">
-                <span id="stage-label">階段一</span>
-                <span id="question-counter">1 / 6</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-        </div>
-        <div class="story-context" id="story-context"></div>
-        <h2 id="question-text"></h2>
-        <div id="options-container"></div>
-    </div>
-
-    <!-- 3. 結果分析頁 -->
-    <div id="result-screen" class="hidden">
-        <span class="badge">你的網路輿論人格分析</span>
-        <div class="result-card">
-            <div class="role-tag" id="role-subtitle"></div>
-            <div class="role-title" id="role-title"></div>
-            <div class="role-desc" id="role-desc"></div>
-            <div class="trait-box" id="role-advice"></div>
-        </div>
-
-        <div class="discussion-box">
-            <h3>💬 課堂延伸思考與現實連結</h3>
-            <ul>
-                <li><strong>現實借鏡：</strong>本劇本靈感源自台灣近年多起重大執勤殉職案件（如鐵路警察事件），現實中也促成了《刑法》延長監護處分期限與第一線人員裝備的修法。</li>
-                <li><strong>思考提問：</strong>當「大眾的情感正義」與「司法的程序正義」發生衝突時，你認為網路輿論應該扮演什麼角色？</li>
-            </ul>
-        </div>
-
-        <button class="btn-primary" onclick="copyResult()">複製我的測驗結果分享給同學</button>
-        <button class="btn-secondary" onclick="restartQuiz()">重新測驗一次</button>
-    </div>
-</div>
-
 <script>
-    // 題庫設定：四種人格類型代碼：
-    // A = 憤怒的擴音器 (情感共鳴 / 應報正義)
-    // B = 冷靜的法理觀察者 (制度法理 / 資訊查證)
-    // C = 系統補漏的倡議者 (結構改革 / 社會安全網)
-    // D = 沉默的旁觀與反思者 (低度表態 / 審慎觀望)
-    const questions = [
+    const quizData = [
         {
-            stage: "時間軸 01｜事發當晚",
-            context: "深夜 11 點，你滑手機時看到社群媒體瘋傳一段模糊的月台衝突影片，貼文寫著：「站務員為了保護乘客被刺殺，現場都是血！」留言區已經破萬則怒罵。",
-            question: "看到這則消息的第一時間，你會怎麼做？",
-            options: [
-                { text: "感到無比震驚與憤怒，立刻轉發貼文並留言：「太可惡了，這種人一定要判死刑！」", type: "A" },
-                { text: "先點進新聞媒體網站，試圖拼湊完整的事發經過、時間點與警方官方說法。", type: "B" },
-                { text: "注意到深夜車站只有一名站務員值班，開始思考第一線人員的防護裝備與人力是否不足。", type: "C" },
-                { text: "心裡覺得很難過，但知道現在資訊還很混亂，決定先滑過去、不輕易留言表態。", type: "D" }
+            stage: "第一幕：事發當晚（1 / 6）",
+            q: "深夜社群瘋傳一段 10 秒的模糊衝突影片，貼文寫著「站務員護乘客遭刺殉職」，留言區一片怒罵。第一時間你會？",
+            opts: [
+                { t: "無比憤怒與痛心，立刻轉發並留言：「一定要判死刑，還英雄公道！」", type: "E", fb: "你的貼文獲得許多按讚，憤怒的情緒正在網路上快速集結。" },
+                { t: "點進多家媒體報導與警方說明，想先釐清完整經過與嫌犯動機。", type: "L", fb: "你發現各家新聞標題略有不同，許多關鍵細節警方還在調查中。" },
+                { t: "想起身邊在第一線服務的朋友，私訊關心對方安全，不在公開版面發言。", type: "S", fb: "你選擇把關心留給身邊的人，靜靜觀察事件接下來的發展。" }
             ]
         },
         {
-            stage: "時間軸 02｜媒體追擊",
-            context: "隔天，各大新聞台開始挖掘嫌犯的背景，出現了《嫌犯長期未按時服藥，鄰居眼中的不定時炸彈》、《殉職站務員原定下個月退休》等報導。",
-            question: "面對鋪天蓋地的後續報導，哪一類資訊最牽動你的情緒？",
-            options: [
-                { text: "站務員家屬在靈堂前崩潰痛哭的畫面，讓你覺得好人沒有好報，必須嚴懲兇手。", type: "A" },
-                { text: "精神科醫師與律師受訪時，解釋「精神鑑定標準」與「責任能力」的專題分析。", type: "B" },
-                { text: "探討社區心理衛生中心人力嚴重短缺、導致高風險患者失聯的深度調查報導。", type: "C" },
-                { text: "發現各家媒體標題越下越聳動，開始對媒體消費悲劇的報導方式感到疲乏。", type: "D" }
+            stage: "第二幕：媒體追擊（2 / 6）",
+            q: "隔天新聞挖出嫌犯曾有精神科就醫紀錄，論壇出現「精神病＝不定時炸彈」的討論串。你會認同哪種觀點？",
+            opts: [
+                { t: "「這根本是免死金牌！只要有病就能逃避責任，對被害者家屬太不公平了。」", type: "E", fb: "這類留言在論壇獲得極高熱度，許多網友開始對精神鑑定制度產生不信任。" },
+                { t: "醫師投書說明：「思覺失調症患者多無暴力傾向，關鍵在於中斷治療與社區追蹤斷裂」。", type: "S", fb: "你注意到除了個人犯罪外，背後的醫療與社工支援體系也出現了漏洞。" },
+                { t: "工會聲明要求交通局立刻改善夜間人力配置，並全面配發防割背心與防身裝備。", type: "L", fb: "你認為眼下最迫切的，是不能讓下一個第一線人員在沒有防護下獨自面對危險。" }
             ]
         },
         {
-            stage: "時間軸 03｜一審宣判",
-            context: "一年後，地方法院一審宣判。新聞推播跳出快訊：《持刀刺死站務員竟判無罪！法官認定思覺失調症發作》。社群平台瞬間炸鍋。",
-            question: "午休時間，朋友在 LINE 群組貼出新聞怒罵：「恐龍法官！有精神病就能殺人嗎？」你會怎麼回覆？",
-            options: [
-                { text: "「真的太扯了！司法已死，這種判決完全沒考慮到被害者家屬的感受！」", type: "A" },
-                { text: "「先別急，新聞標題只寫無罪，但後面其實還有『強制就醫監護』，要看判決書理由。」", type: "B" },
-                { text: "「問題在於強制就醫最長只有幾年，如果沒配套，放出來後社會安全網還是破的。」", type: "C" },
-                { text: "在群組裡已讀不回，覺得在大家氣頭上講什麼都容易吵起來，乾脆保持沉默。", type: "D" }
+            stage: "第三幕：一審宣判（3 / 6）",
+            q: "一年後法院一審認定嫌犯案發時因精神障礙喪失辨識能力，判處「無罪並強制就醫」。新聞下標《刺死站務員竟判無罪！》，你在群組會怎麼說？",
+            opts: [
+                { t: "「太誇張了！恐龍法官根本不食人間煙火，這叫我們怎麼相信司法？」", type: "E", fb: "群組裡的朋友紛紛附和，大家對「無罪」這兩個字感到難以接受。" },
+                { t: "「其實判無罪＋強制就醫不是直接放回家，但法律用語跟大眾認知的落差真的太大了。」", type: "L", fb: "你試著解釋判決背後的法律結構，但也感受到情緒風暴中理性溝通的困難。" },
+                { t: "轉貼判決書摘要與法律白話文解析到群組，希望大家先看完理由再討論。", type: "L", fb: "有幾位朋友點開了文章開始思考，但也有人覺得現在講法理太冷血。" }
             ]
         },
         {
+            stage: "第四幕：網路公審（4 / 6）",
+            q: "判決後網友在論壇公開法官姓名照片，甚至肉搜出嫌犯老家地址號召去「洗版」。看到這篇貼文你會？",
+            opts: [
+                { t: "雖然肉搜有點過頭，但認為「不給司法壓力他們不會聽見民意」，因此按讚推文。", type: "E", fb: "貼文迅速登上熱門，法官辦公室與嫌犯家屬隨即接到大量騷擾電話。" },
+                { t: "認為這已變成網路私刑與獵巫，按下檢舉並留言提醒不應波及家人與破壞審判獨立。", type: "L", fb: "你的留言很快被淹沒在怒罵聲中，甚至有人反過來指責你沒有同理心。" },
+                { t: "反思演算法如何把集體憤怒推向極端，決定暫時關掉社群軟體冷靜一下。", type: "S", fb: "離開螢幕後，你發現現實生活中的討論其實比網路上溫和、複雜許多。" }
+            ]
+        },
+        {
+            stage: "第五幕：改革抉擇（5 / 6）",
+            q: "在民怨壓力下，政府編列一筆特別預算進行改革，但資源有限，你認為最應該優先投入在哪裡？",
+            opts: [
+                { t: "修法提高重大暴力犯罪刑度、嚴格限制精神減刑條件，建立更嚴密的長期隔離設施。", type: "E", fb: "這項政策獲得多數民眾支持，大家認為先把高風險者隔離才能換取社會安心。" },
+                { t: "大幅擴編社區心理衛生與關懷訪視員人力，同時全面升級大眾運輸人員的防身裝備。", type: "S", fb: "第一線工作者與社福團體肯定這個方向，認為從源頭接住人與保護執勤者才是治本。" },
+                { t: "建立「被害者家屬全程陪伴與心理重建基金」，並改革司法新聞發布機制減少斷章取義。", type: "L", fb: "你看見了事件中最容易被遺忘的角落——家屬漫長的創傷修復與溝通機制的失靈。" }
+            ]
+        },
+        {
+            stage: "第六幕：風波過後（6 / 6）",
+            q: "半年後二審改判有期徒刑並附帶監護處分，網路熱度也漸漸被新八卦取代。回頭看這場風暴，你覺得最該被記住的是？",
+            opts: [
+                { t: "那位勇敢保護乘客的站務員，以及公民在關鍵時刻為正義發聲的力量。", type: "E", fb: "記憶是對逝者最深的致敬，也是提醒社會不該忘記這份代價。" },
+                { t: "我們在情緒高漲時很容易只看見簡化的標籤，卻忽略了背後複雜的制度成因。", type: "S", fb: "每一次重大事件都是一面鏡子，照出整個社會的焦慮與需要修補的縫隙。" },
+                { t: "法治社會的運作需要專業與冷靜，真正的改變不能只靠三天怒火，而是持續監督修法。", type: "L", fb: "當熱度退去，留下來的制度改革才是真正能保護下一個人的護欄。" }
+            ]
+        }
+    ];
+
+    let step = 0;
+    let score = { E: 0, L: 0, S: 0 };
+    let currentChoice = null;
+
+    document.getElementById('btn-start').onclick = function() {
+        document.getElementById('page-start').classList.add('hidden');
+        document.getElementById('page-quiz').classList.remove('hidden');
+        loadQuestion();
+    };
+
+    function loadQuestion() {
+        const data = quizData[step];
+        document.getElementById('progress-text').innerText = data.stage;
+        document.getElementById('q-title').innerText = data.q;
+        document.getElementById('fb-text').style.display = 'none';
+        document.getElementById('btn-next').classList.add('hidden');
+        currentChoice = null;
+
+        const list = document.getElementById('opt-list');
+        list.innerHTML = '';
+
+        data.opts.forEach(function(item) {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerText = item.t;
+            btn.onclick = function() {
+                const all = document.querySelectorAll('.opt-btn');
+                all.forEach(b => { b.style.borderColor = '#3f4654'; b.style.backgroundColor = '#2b303b'; });
+                btn.style.borderColor = '#e63946';
+                btn.style.backgroundColor = 'rgba(230, 57, 70, 0.2)';
+
+                currentChoice = item;
+                const fb = document.getElementById('fb-text');
+                fb.innerText = '💡 輿論動態：' + item.fb;
+                fb.style.display = 'block';
+
+                const nextBtn = document.getElementById('btn-next');
+                nextBtn.innerText = (step === quizData.length - 1) ? '查看我的輿論角色分析 →' : '繼續下一幕 →';
+                nextBtn.classList.remove('hidden');
+            };
+            list.appendChild(btn);
+        });
+    }
+
+    document.getElementById('btn-next').onclick = function() {
+        if (!currentChoice) return;
+        score[currentChoice.type]++;
+        step++;
+        if (step < quizData.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    };
+
+    function showResult() {
+        document.getElementById('page-quiz').classList.add('hidden');
+        document.getElementById('page-result').classList.remove('hidden');
+
+        let title = "", tag = "", desc = "";
+        if (score.E >= score.L && score.E >= score.S) {
+            title = "🔥 情感共鳴的發聲者";
+            tag = "#同理心強烈 #即時行動派 #追求應報正義";
+            desc = "面對不公與悲劇時，你總是第一時間站在被害者與家屬立場感同身受。你的憤怒源自對善良受委屈的不捨，這股集體聲量往往是迫使政府正視問題的重要推力。但也別忘了在資訊爆炸時，多留一點空間看清事件全貌，避免被聳動標題過度消耗情緒。";
+        } else if (score.L >= score.E && score.L >= score.S) {
+            title = "⚖️ 冷靜查證的法理觀察者";
+            tag = "#重視程序正義 #資訊過濾器 #不隨風向起舞";
+            desc = "當全網陷入情緒風暴時，你依然習慣退後一步尋找事實與專業分析。你深知「無罪推定」與「法治精神」的可貴，不輕易參與網路公審。但在情感張力極高的事件中，如何用更溫暖的語言與大眾溝通法理，是你最大的課題。";
+        } else {
+            title = "🛠️ 系統補漏的結構反思者";
+            tag = "#關注社會安全網 #預防勝於懲罰 #務實改革派";
+            desc = "你把目光穿透了單一的加害者與被害者，看見悲劇背後龐大的結構問題——無論是第一線人員的裝備不足，還是社區醫療與社工體系的斷裂。你相信唯有修補制度漏洞、接住每一個墜落的人，社會才能真正走向安全。";
+        }
+
+        document.getElementById('r-title').innerText = title;
+        document.getElementById('r-tag').innerText = tag;
+        document.getElementById('r-desc').innerText = desc;
+    }
+
+    document.getElementById('btn-restart').onclick = function() {
+        step = 0;
+        score = { E: 0, L: 0, S: 0 };
+        document.getElementById('page-result').classList.add('hidden');
+        document.getElementById('page-start').classList.remove('hidden');
+    };
+</script>
+
+</body>
+</html>
